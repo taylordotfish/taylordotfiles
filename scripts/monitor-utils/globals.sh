@@ -9,5 +9,5 @@ cache=~/.cache/monitor-utils/globals.json
 if [ "$#" -eq 0 ]; then
     exec cat -- "$cache"
 else
-    cat -- "$cache" | jq "$@"
+    exec jq "$@" < "$cache"
 fi
