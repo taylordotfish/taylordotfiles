@@ -9,8 +9,8 @@ unset -v _bashrc_sourced
 
 PS1='\u@\h:\w\$ '
 HISTCONTROL=ignoreboth
-HISTSIZE=10000
-HISTFILESIZE=20000
+HISTSIZE=100000
+HISTFILESIZE=1000000
 shopt -s histappend
 if command -v dircolors > /dev/null; then
     eval "$(dircolors -b)"
@@ -113,11 +113,8 @@ clang++s() {
 clear-history() {
     history -c
     rm -f ~/.*_history
-    rm -f ~/.viminfo
-    rm -f ~/.vimclip
-    rm -f ~/.vim/.netrwhist
-    rm -f ~/.lesshst
-    rm -f ~/.wget-hsts
+    rm -f ~/.viminfo ~/.vimclip ~/.vim/.netrwhist
+    rm -f ~/.lesshst ~/.local/state/lesshst
 }
 
 unset -f clear-all
